@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-irish-grover: var(--font-irish-grover);
+  --font-black-han-sans: var(--font-black-han-sans);
+
+  /* Background surfaces */
+  --color-bg-base: #001208;
+  --color-bg-raised: #002E14;
+  --color-bg-overlay: #011C0D;
+
+  /* Borders */
+  --color-border-subtle: #3C4B43;
+  --color-border-deep: #1A2A21;
+
+  /* Surface tones (sidebar gradient) */
+  --color-surface-muted: #182920;
+  --color-surface-mid: #4D5A53;
+
+  /* Brand */
+  --color-brand-primary: #01A74B;
+  --color-brand-neon: #0CF285;
+  --color-brand-bright: #00DA4D;
+  --color-brand-mint: #A8FFCF;
+  --color-brand-green: #21D772;
+
+  /* Text */
+  --color-text-primary: #EEEEEE;
+  --color-text-secondary: #A8A8A8;
+  --color-text-disabled: #D1D4D2;
+
+  /* Misc */
+  --color-avatar-bg: #F2F2F2;
+  --color-status-danger: #FB442C;
+  --color-status-gold: #FCEA2B;
+  --color-status-silver: #C0C0C0;
+  --color-status-bronze: #CD7F32;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 16px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --navbar-height: 80px;
+  --navbar-height-mobile: 69px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Gradient utilities */
+.gradient-logo {
+  background: linear-gradient(135deg, #A8FFCF 0%, #21D772 72%);
+}
+
+.gradient-sidebar-item {
+  background: linear-gradient(90deg, #182920 0%, #4D5A53 100%);
+}
+
+/* Per-game tile gradients */
+.game-gradient-bgmi       { background: linear-gradient(135deg, #FF6B0055 0%, #050d07 100%); }
+.game-gradient-freefire   { background: linear-gradient(135deg, #FFD70055 0%, #050d07 100%); }
+.game-gradient-codmobile  { background: linear-gradient(135deg, #C8A96E55 0%, #050d07 100%); }
+.game-gradient-valorant   { background: linear-gradient(135deg, #FF465555 0%, #050d07 100%); }
+.game-gradient-pubg       { background: linear-gradient(135deg, #F5A62355 0%, #050d07 100%); }
+.game-gradient-cod        { background: linear-gradient(135deg, #7B8B6F55 0%, #050d07 100%); }
+
+.gradient-organizer {
+  background: linear-gradient(135deg, #7B5EA7 0%, #4B3270 100%);
+}
+
+/* Tournament detail */
+.tab-active-bg      { background: rgba(60, 75, 67, 0.30); }
+.badge-elimination  { background: linear-gradient(270deg, #311A61 0%, #1C192E 100%); }
+
+/* Bouncy Bird banner */
+.bouncy-bird-outer  { background: #CD9777; }
+.bouncy-bird-inner  { background: #774936; }
+.bouncy-bird-card   { background: linear-gradient(172.2deg, #33FF00 6.04%, #286733 94.14%); }
+.bouncy-bird-title  { font-family: var(--font-irish-grover); color: #8B3A00; }
+.bouncy-bird-sub    { color: #3B1F8C; }
+.bouncy-bird-btn {
+  font-family: var(--font-black-han-sans);
+  background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+  border: 3px solid #CD9777;
+  box-shadow: 0 4px 0 #774936;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.bouncy-bird-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #774936;
+}
+
+.gradient-social-star {
+  background: radial-gradient(ellipse at 50% -60%, #00A155 0%, #003B1F 100%);
+}
+
+.gradient-stat {
+  background: linear-gradient(180deg, #ffffff 0%, #0CF285 100%);
+}
+
+/* UFO abduction effect */
+.ufo-saucer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 4px;
+  border-radius: 0 0 9999px 9999px;
+  background: linear-gradient(90deg, #01A74B 0%, #0CF285 50%, #01A74B 100%);
+  box-shadow: 0 0 10px 3px #0CF28560;
+}
+
+.ufo-beam {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 32px;
+  background: linear-gradient(to bottom, #0CF28545, transparent);
+  clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #001208;
+  color: #EEEEEE;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
