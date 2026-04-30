@@ -23,20 +23,16 @@ interface AppShellProps {
 export function AppShell({ children }: AppShellProps) {
   return (
     <div className="min-h-screen bg-bg-base">
-      {/* Sidebar — desktop only, full height, above header */}
       <div className="hidden lg:block">
         <Sidebar topItems={sidebarTopItems} bottomItems={sidebarBottomItems} />
       </div>
 
-      {/* Header — desktop: starts after sidebar; mobile: full width */}
       <Navbar userName="Sanju Rani" tickets={341} coins="3.4k" />
 
-      {/* Main content */}
       <main className="pt-(--navbar-height) lg:pl-(--sidebar-width) pb-16 lg:pb-0">
         {children}
       </main>
 
-      {/* Bottom nav — mobile only */}
       <BottomNav />
     </div>
   );

@@ -14,7 +14,6 @@ const tabs = [
 export function BottomNav() {
   const pathname = usePathname();
 
-  // Hide on tournament detail pages — they have their own sticky CTA
   const isTournamentDetail = /^\/tournaments\/.+/.test(pathname);
   if (isTournamentDetail) return null;
 

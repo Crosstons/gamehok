@@ -20,9 +20,8 @@ function Sidebar({ topItems, bottomItems = [] }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 bottom-0 z-50 flex flex-col w-(--sidebar-width) bg-black border-r border-border-subtle">
-      {/* Logo */}
-      <div className="flex items-center px-5 h-(--navbar-height) shrink-0 border-b border-border-subtle">
+    <aside className="fixed left-0 top-0 bottom-0 z-50 flex flex-col w-(--sidebar-width) bg-bg-base border-r border-border-subtle">
+      <div className="flex items-center justify-center px-5 h-(--navbar-height) shrink-0 border-b border-border-subtle">
         <Link href="/">
           <Image src="/logo.svg" alt="GameHok" width={110} height={28} priority />
         </Link>
